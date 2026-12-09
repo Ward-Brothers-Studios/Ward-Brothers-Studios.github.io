@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ward Brothers Studios</title>
+  <meta name="description" content="Links for Ward Brothers Studios">
+  <link rel="icon" href="jumping_floop_w_gray.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #14161c;
+      color: #f2f2f2;
+    }
+
+    main {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 20px;
+      border: 3px solid #353a45;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    p.tagline {
+      color: #a0a4ad;
+      margin-bottom: 32px;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Chunky "3D" game buttons: a solid ledge underneath that they press down into */
+    .link {
+      --face: #efeae0;
+      --ledge: #a9a294;
+      --ink: #17181d;
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 15px 20px 13px;
+      border: none;
+      border-radius: 999px;
+      background: var(--face);
+      color: var(--ink);
+      box-shadow: 0 6px 0 var(--ledge);
+      text-decoration: none;
+      font: inherit;
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+
+    .link i {
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.35rem;
+      width: 1.5rem;
+      text-align: center;
+    }
+
+    .link:hover,
+    .link:focus-visible {
+      filter: brightness(1.06);
+    }
+
+    .link:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--ledge);
+    }
+
+    .link:focus-visible {
+      outline: 3px solid #ffd23f;
+      outline-offset: 4px;
+    }
+
+    .link.primary {
+      --face: #3d5bff;
+      --ledge: #1d2a8f;
+      --ink: #ffffff;
+    }
+
+    /* Steam button that splits into two buttons in place */
+    .steam-group {
+      display: grid;
+    }
+
+    .steam-group > * {
+      grid-area: 1 / 1;
+    }
+
+    #steam-toggle {
+      transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+
+    .steam-group.open #steam-toggle {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+
+    .choices {
+      display: flex;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .steam-group.open .choices {
+      pointer-events: auto;
+    }
+
+    .choices .link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 10px 11px;
+      font-size: 0.95rem;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.08s ease, filter 0.12s ease;
+    }
+
+    .choices .link i {
+      position: static;
+      transform: none;
+      width: auto;
+      font-size: 1.1rem;
+    }
+
+    /* Start squeezed into the middle, then slide apart */
+    .choices .link:first-child { transform: translateX(50%) scaleX(0.5); }
+    .choices .link:last-child  { transform: translateX(-50%) scaleX(0.5); }
+
+    .steam-group.open .choices .link {
+      opacity: 1;
+      transform: none;
+    }
+
+    .steam-group.open .choices .link:active {
+      transform: translateY(4px);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="avatar" src="jumping_floop_w_gray.jpg" alt="Floop jumping">
+    <h1>Ward Brothers Studios</h1>
+    <p class="tagline">Indie games, made by brothers.</p>
+
+    <nav>
+      <div class="steam-group" id="steam-group">
+        <!-- On phones this goes straight to the store page; on computers it splits into two buttons -->
+        <a class="link primary" id="steam-toggle" href="https://store.steampowered.com/app/5141320/" target="_blank" rel="noopener" aria-controls="steam-choices">
+          <i class="fa-brands fa-steam" aria-hidden="true"></i>Flooball on Steam
+        </a>
+        <div class="choices" id="steam-choices">
+          <a class="link primary" href="steam://store/5141320" tabindex="-1"><i class="fa-solid fa-desktop" aria-hidden="true"></i>Open in Steam App</a>
+          <a class="link primary" href="https://store.steampowered.com/app/5141320/" target="_blank" rel="noopener" tabindex="-1"><i class="fa-solid fa-globe" aria-hidden="true"></i>Open Steam Webpage</a>
+        </div>
+      </div>
+      <a class="link" href="https://discord.gg/nQDQW9tRYp" target="_blank" rel="noopener"><i class="fa-brands fa-discord" aria-hidden="true"></i>Join the Discord</a>
+      <a class="link" href="https://www.instagram.com/ward.brothers.studios/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a>
+      <a class="link" href="https://www.tiktok.com/@ward.bros" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok" aria-hidden="true"></i>TikTok</a>
+      <a class="link" href="https://www.youtube.com/@ward_brothers_studios" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" aria-hidden="true"></i>YouTube</a>
+    </nav>
+  </main>
+
+  <script>
+    const group = document.getElementById("steam-group");
+    const toggle = document.getElementById("steam-toggle");
+    const choices = group.querySelectorAll(".choices .link");
+
+    function setOpen(open) {
+      group.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open);
+      toggle.tabIndex = open ? -1 : 0;
+      choices.forEach((el) => (el.tabIndex = open ? 0 : -1));
+    }
+
+    // Phones and tablets: let the link go straight to the store page.
+    // Computers: split into "Steam App" / "Steam Webpage" instead.
+    const isMobile =
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)); // iPadOS
+
+    toggle.addEventListener("click", (e) => {
+      if (isMobile) return;
+      e.preventDefault();
+      setOpen(true);
+    });
+
+    // Turn back into one button when clicking elsewhere or pressing Escape
+    document.addEventListener("click", (e) => {
+      if (group.classList.contains("open") && !group.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && group.classList.contains("open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  </script>
+</body>
+</html>
