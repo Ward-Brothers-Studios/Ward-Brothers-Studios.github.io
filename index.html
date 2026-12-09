@@ -175,7 +175,7 @@
 
     <nav>
       <div class="steam-group" id="steam-group">
-        <!-- Clicking this splits it into two buttons (falls back to the store page if JavaScript is off) -->
+        <!-- On phones this goes straight to the store page; on computers it splits into two buttons -->
         <a class="link primary" id="steam-toggle" href="https://store.steampowered.com/app/5141320/" target="_blank" rel="noopener" aria-controls="steam-choices">
           <i class="fa-brands fa-steam" aria-hidden="true"></i>Flooball on Steam
         </a>
@@ -203,8 +203,14 @@
       choices.forEach((el) => (el.tabIndex = open ? 0 : -1));
     }
 
-    // Split into "Steam App" / "Steam Webpage" on every device
+    // Phones and tablets: let the link go straight to the store page.
+    // Computers: split into "Steam App" / "Steam Webpage" instead.
+    const isMobile =
+      /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)); // iPadOS
+
     toggle.addEventListener("click", (e) => {
+      if (isMobile) return;
       e.preventDefault();
       setOpen(true);
     });
